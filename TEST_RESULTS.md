@@ -42,6 +42,19 @@ character scan 0.46x on the arrays workload; short-string manual
 backslash/comma pass vs two `includes` 0.75x; number delimiter scan
 vs per-character class test 0.41x.
 
+## Fix round (check kit thinking_reproduces / thinking_revised)
+
+- `main.cjs` rewritten with identical logic (430 lines, 15801 bytes,
+  same as before the rewrite) and `main.ts` rewritten as a two-line
+  trampoline (`'use strict';` plus `require('./main.cjs');`), both
+  authored through file write/edit tooling instead of shell writes.
+- Re-ran kit public examples through `node main.ts`: 5/5
+  byte-identical to `examples/reference/*.out` (ex1-brief, ex2-edges,
+  ex3-empty, ex4-no-columns, p1-practice).
+- Board cutoff remains rank 3 at 63100 cpu_us (server data); r4 has
+  no board number yet, so it is unproven. No local number here is a
+  gap, rank prediction, or candidate claim.
+
 Variants measured and rejected during iteration: regex-exec array
 scanning (4.1x slower than the character scan), a character-class
 table for the array scan (1.06x), per-row line arrays instead of a
